@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mr. Sikreto's Anonymous Sending Page</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #e8e8e8;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 35px 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 29px;
+      margin: 0 0 10px;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .box {
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+      color: #fff;
+    }
+
+    ul {
+      color: #aaa;
+      padding-left: 22px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .format-title {
+      display: block;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #ddd;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .format {
+      background: #080808;
+      border: 1px solid #333;
+      padding: 15px;
+      border-radius: 7px;
+      font-family: monospace;
+      color: #bbb;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    label.main-label {
+      display: block;
+      color: #ddd;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      background: #080808;
+      border: 1px solid #333;
+      border-radius: 7px;
+      color: #eee;
+      padding: 13px;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+      outline: none;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      height: 190px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: #666;
+    }
+
+    .type-title {
+      display: block;
+      color: #ddd;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .type-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .type-option {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #080808;
+      border: 1px solid #333;
+      border-radius: 7px;
+      padding: 13px;
+      color: #bbb;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .type-option:hover {
+      border-color: #555;
+      color: #fff;
+    }
+
+    .type-option input {
+      margin: 0;
+      accent-color: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 7px;
+      background: #eee;
+      color: #080808;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #fff;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 15px;
+      min-height: 20px;
+      font-size: 14px;
+    }
+
+    .success {
+      color: #aaa;
+    }
+
+    .error {
+      color: #ff6666;
+    }
+
+    footer {
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+
+      <h1>
+        Mr. Sikreto's Anonymous Sending Page
+      </h1>
+
+      <div class="subtitle">
+        Send something anonymously.
+      </div>
+
+    </div>
+
+
+    <div class="box">
+
+      <h2>
+        Guidelines
+      </h2>
+
+      <ul>
+        <li>If you mention someone, use their nickname only.</li>
+        <li>No bullying.</li>
+        <li>No harassment or threats.</li>
+        <li>No sexual content.</li>
+        <li>No cursing or inappropriate language.</li>
+        <li>You must include a code name for yourself.</li>
+        <li>Keep your message respectful and appropriate.</li>
+      </ul>
+
+
+      <span class="format-title">
+        Required format
+      </span>
+
+      <div class="format">[confession here]
+- [your chosen code name]</div>
+
+    </div>
+
+
+    <div class="box">
+
+      <form id="form">
+
+        <span class="type-title">
+          Submission Type
+        </span>
+
+
+        <div class="type-options">
+
+          <label class="type-option">
+
+            <input
+              type="radio"
+              name="checkbox"
+              value="Text"
+              checked
+            >
+
+            Text
+
+          </label>
+
+
+          <label class="type-option">
+
+            <input
+              type="radio"
+              name="checkbox"
+              value="Voiced"
+            >
+
+            Voiced
+
+          </label>
+
+        </div>
+
+
+        <label
+          class="main-label"
+          for="message"
+        >
+          Confession / Message
+        </label>
+
+
+        <textarea
+          id="message"
+          maxlength="5000"
+          placeholder="Write your confession here..."
+          required
+        ></textarea>
+
+
+        <label
+          class="main-label"
+          for="codename"
+        >
+          Your Code Name
+        </label>
+
+
+        <input
+          id="codename"
+          type="text"
+          maxlength="50"
+          placeholder="Example: Ghost"
+          required
+        />
+
+
+        <button
+          id="button"
+          type="submit"
+        >
+          Send Anonymously
+        </button>
+
+
+        <div id="status"></div>
+
+      </form>
+
+    </div>
+
+
+    <footer>
+
+      Mr. Sikreto's Anonymous Sending Page
+
+      <br>
+
+      — Chaz
+
+    </footer>
+
+  </div>
+
+
+  <script>
+
+    const form =
+      document.getElementById("form");
+
+    const message =
+      document.getElementById("message");
+
+    const codename =
+      document.getElementById("codename");
+
+    const button =
+      document.getElementById("button");
+
+    const status =
+      document.getElementById("status");
+
+
+    form.addEventListener(
+      "submit",
+      async (event) => {
+
+        event.preventDefault();
+
+
+        const confession =
+          message.value.trim();
+
+
+        const name =
+          codename.value.trim();
+
+
+        const checkbox =
+          document.querySelector(
+            'input[name="checkbox"]:checked'
+          ).value;
+
+
+        if (
+          !confession ||
+          !name
+        ) {
+
+          status.textContent =
+            "Please complete all fields.";
+
+          status.className =
+            "error";
+
+          return;
+        }
+
+
+        button.disabled = true;
+
+        button.textContent =
+          "Sending...";
+
+        status.textContent = "";
+
+
+        try {
+
+          const response =
+            await fetch(
+              "/.netlify/functions/submit",
+              {
+                method: "POST",
+
+                headers: {
+                  "Content-Type":
+                    "application/json"
+                },
+
+                body: JSON.stringify({
+
+                  confession:
+                    confession,
+
+                  codename:
+                    name,
+
+                  checkbox:
+                    checkbox
+
+                })
+              }
+            );
+
+
+          const data =
+            await response.json();
+
+
+          if (!response.ok) {
+
+            throw new Error(
+              data.error ||
+              "Something went wrong."
+            );
+
+          }
+
+
+          message.value = "";
+
+          codename.value = "";
+
+
+          status.textContent =
+            "Message sent anonymously.";
+
+          status.className =
+            "success";
+
+
+        } catch (error) {
+
+          status.textContent =
+            error.message;
+
+          status.className =
+            "error";
+
+        } finally {
+
+          button.disabled = false;
+
+          button.textContent =
+            "Send Anonymously";
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

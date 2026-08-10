@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Mr. Sikreto — Private Inbox</title>
+
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #eee;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 800px;
+      margin: 45px auto;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .login,
+    .inbox {
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 17px;
+      background: #080808;
+      border: 1px solid #333;
+      color: white;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 18px;
+      background: #eee;
+      color: #080808;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: white;
+    }
+
+    .logout {
+      float: right;
+      background: #222;
+      color: #ddd;
+    }
+
+    .logout:hover {
+      background: #333;
+    }
+
+    .message {
+      background: #080808;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .message-type {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 8px;
+      border: 1px solid #333;
+      border-radius: 5px;
+      color: #888;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .message-text {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #ddd;
+      word-break: break-word;
+    }
+
+    .date {
+      margin-top: 12px;
+      color: #555;
+      font-size: 12px;
+    }
+
+    .error {
+      color: #ff6666;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty {
+      color: #555;
+      text-align: center;
+      padding: 35px;
+    }
+
+    .top {
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+  <h1>Private Inbox</h1>
+
+  <div class="subtitle">
+    Mr. Sikreto's Anonymous Messages
+  </div>
+
+
+  <div
+    id="loginBox"
+    class="login"
+  >
+
+    <form id="loginForm">
+
+      <label for="username">
+        Username
+      </label>
+
+      <input
+        id="username"
+        type="text"
+        autocomplete="username"
+        required
+      >
+
+
+      <label for="password">
+        Password
+      </label>
+
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      >
+
+
+      <button type="submit">
+        Login
+      </button>
+
+
+      <div
+        id="loginError"
+        class="error"
+      ></div>
+
+    </form>
+
+  </div>
+
+
+  <div
+    id="inbox"
+    class="inbox hidden"
+  >
+
+    <div class="top">
+
+      <button
+        class="logout"
+        id="logout"
+      >
+        Log Out
+      </button>
+
+      <h2>
+        Messages
+      </h2>
+
+    </div>
+
+
+    <div id="messages"></div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const loginBox =
+  document.getElementById("loginBox");
+
+const inbox =
+  document.getElementById("inbox");
+
+const loginForm =
+  document.getElementById("loginForm");
+
+const loginError =
+  document.getElementById("loginError");
+
+const messages =
+  document.getElementById("messages");
+
+
+async function loadMessages() {
+
+  try {
+
+    const response =
+      await fetch(
+        "/.netlify/functions/messages"
+      );
+
+
+    if (response.status === 401) {
+
+      loginBox.classList.remove("hidden");
+
+      inbox.classList.add("hidden");
+
+      return;
+    }
+
+
+    const data =
+      await response.json();
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.error ||
+        "Unable to load messages."
+      );
+
+    }
+
+
+    if (
+      !data.messages ||
+      data.messages.length === 0
+    ) {
+
+      messages.innerHTML =
+        '<div class="empty">' +
+        'No messages yet.' +
+        '</div>';
+
+      return;
+    }
+
+
+    messages.innerHTML = "";
+
+
+    data.messages.forEach(item => {
+
+      const box =
+        document.createElement("div");
+
+      box.className = "message";
+
+
+      const type =
+        document.createElement("div");
+
+      type.className =
+        "message-type";
+
+
+      type.textContent =
+        item.checkbox || "Text";
+
+
+      const text =
+        document.createElement("div");
+
+      text.className =
+        "message-text";
+
+
+      text.textContent =
+        item.confession +
+        "\n- " +
+        item.codename;
+
+
+      const date =
+        document.createElement("div");
+
+      date.className =
+        "date";
+
+
+      date.textContent =
+        new Date(
+          item.created_at
+        ).toLocaleString();
+
+
+      box.appendChild(type);
+
+      box.appendChild(text);
+
+      box.appendChild(date);
+
+      messages.appendChild(box);
+
+    });
+
+
+  } catch (error) {
+
+    messages.innerHTML =
+      '<div class="error">' +
+      error.message +
+      '</div>';
+
+  }
+
+}
+
+
+loginForm.addEventListener(
+  "submit",
+  async (event) => {
+
+    event.preventDefault();
+
+    loginError.textContent = "";
+
+
+    const username =
+      document.getElementById(
+        "username"
+      ).value;
+
+
+    const password =
+      document.getElementById(
+        "password"
+      ).value;
+
+
+    try {
+
+      const response =
+        await fetch(
+          "/.netlify/functions/login",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+              username,
+              password
+            })
+          }
+        );
+
+
+      if (!response.ok) {
+
+        loginError.textContent =
+          "Incorrect username or password.";
+
+        return;
+      }
+
+
+      loginBox.classList.add(
+        "hidden"
+      );
+
+      inbox.classList.remove(
+        "hidden"
+      );
+
+
+      loadMessages();
+
+
+    } catch {
+
+      loginError.textContent =
+        "Unable to connect to the server.";
+
+    }
+
+  }
+);
+
+
+document
+  .getElementById("logout")
+  .addEventListener(
+    "click",
+    async () => {
+
+      await fetch(
+        "/.netlify/functions/logout",
+        {
+          method: "POST"
+        }
+      );
+
+
+      inbox.classList.add(
+        "hidden"
+      );
+
+      loginBox.classList.remove(
+        "hidden"
+      );
+
+      loginError.textContent = "";
+
+    }
+  );
+
+
+loadMessages();
+
+</script>
+
+</body>
+</html>
